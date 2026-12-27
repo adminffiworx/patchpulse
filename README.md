@@ -36,5 +36,11 @@ patchpulse/
 │ ├── index.html # Dashboard UI structure
 │ ├── styles.css # Dark-theme security dashboard styling and severity badges
 │ └── app.js # API integration, state updates, and DOM rendering
+
+<img width="1272" height="612" alt="image" src="https://github.com/user-attachments/assets/35fdca21-0f09-469a-b67d-9345203bf192" />
+
+<img width="1196" height="616" alt="image" src="https://github.com/user-attachments/assets/757fe924-36fb-4af6-8b3e-8275de754b93" />
+
+
 ├── docker-compose.yml # PostgreSQL 16 service configuration
 └── README.md
