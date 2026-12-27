@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PatchPulse | Vulnerability &amp; Patch Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+      <div>
+          <h1>PatchPulse</h1>
+          <p class="subtitle">Asset Inventory &amp; Vulnerability Remediation Tracker</p>
+      </div>
+      <span id="api-status" class="badge badge-neutral">Connecting...</span>
+  </header>
+  <main class="container">
+    <!-- Summary Metrics -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Assets</span>
+        <strong id="stat-assets" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Open Vulnerabilities</span>
+        <strong id="stat-open" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Critical / High</span>
+        <strong id="stat-critical" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Patched</span>
+        <strong id="stat-patched" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- Forms Section -->
+    <section class="forms-grid">
+      <!-- Add Asset Form -->
+      <div class="panel">
+        <h2>Add Asset</h2>
+        <form id="asset-form" class="form-stack">
+          <input type="text" id="hostname" placeholder="Hostname (e.g., web-prod-01.state.gov)" required />
+          <div class="form-row">
+            <input type="text" id="ip_address" placeholder="IP Address (e.g., 10.0.14.25)" required />
+            <input type="text" id="asset_type" placeholder="Type (server, portal, db)" required />
+          </div>
+          <div class="form-row">
+            <input type="text" id="os_name" placeholder="OS (e.g., Ubuntu)" required />
+            <input type="text" id="os_version" placeholder="Version (e.g., 24.04)" required />
+          </div>
+          <div class="form-row">
+            <input type="text" id="owner_agency" placeholder="Owner Agency" required />
+            <select id="criticality">
+              <option value="low">Low Criticality</option>
+              <option value="medium" selected>Medium Criticality</option>
+              <option value="high">High Criticality</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Asset</button>
+        </form>
+      </div>
+
+      <!-- Log Vulnerability Form -->
+      <div class="panel">
+        <h2>Log Vulnerability</h2>
+        <form id="vuln-form" class="form-stack">
+          <div class="form-row">
+            <select id="vuln-asset-id" required>
+              <option value="">Select Target Asset...</option>
+            </select>
+            <input type="text" id="cve_id" placeholder="CVE ID (e.g., CVE-2026-1234)" required />
+          </div>
+          <input type="text" id="vuln-title" placeholder="Vulnerability Title" required />
+          <div class="form-row">
+            <input type="number" id="cvss_score" step="0.1" min="0" max="10" placeholder="CVSS (0.0 - 10.0)" required />
+            <select id="severity">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+          <input type="text" id="description" placeholder="Short description (optional)" />
+          <button type="submit" class="btn btn-primary">Add Vulnerability</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Vulnerabilities Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Vulnerabilities</h2>
+        <select id="filter-status" class="filter-select">
+          <option value="all">All Statuses</option>
+          <option value="open">Open Only</option>
+          <option value="patched">Patched Only</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>CVE ID</th>
+              <th>Asset</th>
+              <th>Title</th>
+              <th>CVSS</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="vulns-tbody">
+            <tr><td colspan="7" class="empty-msg">Loading vulnerabilities...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Assets Table -->
+    <section class="panel">
+      <h2>Tracked Assets</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Hostname</th>
+              <th>IP Address</th>
+              <th>OS</th>
+              <th>Owner</th>
+              <th>Criticality</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="assets-tbody">
+            <tr><td colspan="7" class="empty-msg">Loading assets...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

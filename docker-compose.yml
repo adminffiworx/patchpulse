@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: patchpulse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: patchpulse
+      POSTGRES_PASSWORD: change_me_in_env
+      POSTGRES_DB: patchpulse_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
