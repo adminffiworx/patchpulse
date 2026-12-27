@@ -38,7 +38,7 @@ patchpulse/
 │ └── app.js # API integration, state updates, and DOM rendering
 ├── docker-compose.yml # PostgreSQL 16 service configuration
 └── README.md
-'''
+```
 
 ## Screenshots
 
